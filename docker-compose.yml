@@ -1,0 +1,60 @@
+services:
+  service:
+    image: highload_2025_33
+    container_name: service
+    hostname: service-host
+    command: "/start.sh"
+    ports:
+      - "8223:8223"
+      - "8089:8089"
+    networks:
+      - bdn2
+    volumes:
+    - .:/src
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    hostname: prometheus-host
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+#      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=10h'
+      - '--web.enable-lifecycle'
+    networks:
+      - bdn2
+#    volumes:
+#    - ./data/node2:/var/lib/postgresql/data
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    hostname: grafana-host
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+#      - GF_SERVER_ROOT_URL=/grafana
+    volumes:
+#      - grafana_data:/var/lib/grafana
+#      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards
+      - ./grafana/provisioning/alerting:/etc/grafana/provisioning/alerting
+      - ./grafana/dashboards:/main_dashboards
+    depends_on:
+      - prometheus
+    networks:
+      - bdn2
+
+networks:
+  bdn2:
+    name: bdn2
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.25.0.0/24

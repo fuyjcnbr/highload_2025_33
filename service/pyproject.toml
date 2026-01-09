@@ -1,0 +1,17 @@
+[project]
+name = "microservice_2025_14"
+version = "0.1.0"
+description = "test project"
+readme = "readme.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "prometheus-client",
+    "uvicorn",
+    "PyJWT",
+    "pydantic",
+    "pytest",
+    "aiopg",
+    "aiohttp",
+    "locust",
+]
