@@ -21,6 +21,7 @@ curl --header "Content-Type: application/json" \
   http://localhost:8223/health
 ```
 
+в /get_test_data специально добавлена высокая вероятность 500 ошибки
 
 
 ## Запускаем нагрузку через locust
@@ -36,10 +37,7 @@ http://localhost:3000/dashboards
 
 http://localhost:3000/alerting/list
 
-```commandline
-
-```
-
+алёрты специально сделаны с 0 порогом, чтобы можно было убедиться, что они работают
 
 
 
